@@ -16,10 +16,10 @@ public class SecurityConfiguration {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(registry -> {
-                    registry.requestMatchers("/", "/index", "/css/**", "/js/**").permitAll();
+                    registry.requestMatchers("/", "/index", "/css/**", "/js/**", "/auth/**").permitAll();
                     registry.requestMatchers("/admin/**").hasRole("ADMIN");
                     registry.requestMatchers("/user/**").hasRole("USER");
-                    registry.requestMatchers("/auth/**").permitAll(); // allow register/login
+//                    registry.requestMatchers("/auth/**").permitAll(); // allow register/login
                     registry.anyRequest().authenticated();
                 })
                 .csrf(AbstractHttpConfigurer::disable); // ❌ disable HTTP Basic auth

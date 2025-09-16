@@ -5,5 +5,21 @@
 </head>
 <body>
 <h1>Welcome to Remote Attendance App</h1>
+<h2>User Registration</h2>
+<form action="/auth/register" method="post">
+    <label>Username:</label>
+    <input type="text" name="username" required /><br/>
+
+    <label>Password:</label>
+    <input type="password" name="password" required /><br/>
+
+    <label>Role:</label>
+    <select name="role">
+        <option value="USER">User</option>
+        <option value="ADMIN">Admin</option>
+    </select><br/>
+
+    <button type="submit">Register</button>
+</form>
 </body>
 </html>

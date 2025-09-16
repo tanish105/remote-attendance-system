@@ -4,9 +4,10 @@ import com.demotutorial.remoteattendancebackend.dto.LoginRequest;
 import com.demotutorial.remoteattendancebackend.dto.RegisterRequest;
 import com.demotutorial.remoteattendancebackend.dto.AuthResponse;
 import com.demotutorial.remoteattendancebackend.service.UserService;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@RestController
+@Controller
 @RequestMapping("/auth")  // <-- All endpoints under /auth
 public class AuthController {
 
@@ -17,12 +18,21 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public AuthResponse register(@RequestBody RegisterRequest request) {
-        return userService.register(request);  // return DTO instead of raw String
+    public String registerUser(
+            @RequestParam String username,
+            @RequestParam String password,
+            @RequestParam String role
+    ) {
+        userService.register(new RegisterRequest(username, password, role));
+        return "user-home";
     }
 
     @PostMapping("/login")
-    public AuthResponse login(@RequestBody LoginRequest request) {
-        return userService.login(request);
+    public String loginUser(
+            @RequestParam String username,
+            @RequestParam String password
+    ) {
+        userService.login(new LoginRequest(username, password));
+        return "user-home";
     }
 }

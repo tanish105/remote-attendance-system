@@ -11,11 +11,11 @@ public class ContentController {
     }
     @GetMapping("/auth/login")
     public String loginPage() {
-        return "login"; // custom login template
+        return "login";
     }
     @GetMapping("/auth/register")
     public String registerPage() {
-        return "login"; // custom login template
+        return "user-home";
     }
     @GetMapping("/admin/dashboard")
     public String handleAdminHome(){
