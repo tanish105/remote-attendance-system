@@ -1,25 +1,116 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="eng">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-    <title>Landing Page</title>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(145deg, #e2e8f0, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .register-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            padding: 50px 40px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+        .register-card h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+        .register-card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 28px;
+            color: #4b5563;
+        }
+        label.input-label {
+            display: block;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #374151;
+        }
+        input.input-field,
+        select.select-field {
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 30px;
+            background: #f9fafb;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input.input-field:focus,
+        select.select-field:focus {
+            border-color: #2563eb;
+            background-color: #fff;
+        }
+        .register-btn {
+            width: 100%;
+            background-color: #2563eb;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .register-btn:hover {
+            background-color: #1e40af;
+        }
+        .login-redirect {
+            margin-top: 20px;
+            font-size: 0.95rem;
+            color: #6b7280;
+        }
+        .login-redirect a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
 </head>
 <body>
-<h1>Welcome to Remote Attendance App</h1>
-<h2>User Registration</h2>
-<form action="/auth/register" method="post">
-    <label>Username:</label>
-    <input type="text" name="username" required /><br/>
+<div class="register-card">
+    <h1>Welcome to Remote Attendance</h1>
+    <h2>Create your account</h2>
+    <form th:action="@{/auth/register}" method="post">
+        <label for="username" class="input-label">Username</label>
+        <input id="username" name="username" type="text" required class="input-field" placeholder="e.g. john_doe" />
 
-    <label>Password:</label>
-    <input type="password" name="password" required /><br/>
+        <label for="password" class="input-label">Password</label>
+        <input id="password" name="password" type="password" required class="input-field" placeholder="Enter password" />
 
-    <label>Role:</label>
-    <select name="role">
-        <option value="USER">User</option>
-        <option value="ADMIN">Admin</option>
-    </select><br/>
+        <label for="role" class="input-label">Role</label>
+        <select id="role" name="role" required class="select-field">
+            <option value="USER" selected>User</option>
+            <option value="ADMIN">Admin</option>
+        </select>
 
-    <button type="submit">Register</button>
-</form>
+        <button type="submit" class="register-btn">Register</button>
+    </form>
+    <div class="login-redirect">
+        Already have an account? <a th:href="@{/login}">Login</a>
+    </div>
+</div>
 </body>
 </html>

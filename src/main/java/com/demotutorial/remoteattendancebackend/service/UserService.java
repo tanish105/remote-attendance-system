@@ -48,4 +48,10 @@ public class UserService {
         String token = JwtUtil.generateToken(user.getUsername(), user.getRole());
         return new AuthResponse(token);
     }
+
+    public String getRoleByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        return user.getRole();
+    }
 }

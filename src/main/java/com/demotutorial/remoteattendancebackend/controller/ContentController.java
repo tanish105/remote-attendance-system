@@ -5,24 +5,26 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class ContentController {
+    // LANDING PAGE (with Register form)
     @GetMapping("/")
-    public String handleWelcome(){
-        return "index";
+    public String index() {
+        return "index"; // templates/index.html
     }
-    @GetMapping("/auth/login")
+
+    // Separate Login Page
+    @GetMapping("/login")
     public String loginPage() {
-        return "login";
+        return "login"; // templates/login.html
     }
-    @GetMapping("/auth/register")
-    public String registerPage() {
-        return "user-home";
-    }
-    @GetMapping("/admin/dashboard")
-    public String handleAdminHome(){
-            return "admin-dashboard";
-    }
+
+    // After login success
     @GetMapping("/user/home")
-    public String handleUserHome(){
-        return "user-home";
+    public String userHomePage() {
+        return "user-home"; // templates/user-home.html
+    }
+
+    @GetMapping("/admin/home")
+    public String adminHomePage() {
+        return "admin-home"; // create templates/admin-home.html
     }
 }
